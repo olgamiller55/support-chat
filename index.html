@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Доступ к первому уроку · Кадр</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#181818; background:#f6f6f6; font:16px/1.5 "Inter",Arial,sans-serif }
+header,main { max-width:1080px; margin:auto; padding:0 28px }
+header { display:flex; align-items:center; gap:18px; height:76px; border-bottom:1px solid #bcbcbc }
+.brand { font:900 28px/1 Arial,sans-serif; letter-spacing:-2px; padding:5px 9px 7px; background:#171717; color:white }
+header span { font-size:14px }
+h1 { font:normal clamp(38px,6vw,72px)/1.03 "Instrument Serif",Georgia,serif; letter-spacing:-.045em; margin:44px 0 32px }
+.layout { display:grid; grid-template-columns: minmax(0,1fr) 260px; gap:32px; align-items:start; padding-bottom:44px }
+.chat { background:white; border:1px solid #bcbcbc }
+.bar { display:flex; align-items:center; justify-content:space-between; padding:14px 22px; background:#191919; color:white }
+.bar span { font:13px monospace }
+#messages,#controls { padding:22px }
+#messages { display:grid; gap:14px }
+.message { max-width:87%; justify-self:start }
+.message strong { font-size:13px; display:block; margin-bottom:4px }
+.message p { margin:0; background:#efefef; border-radius:0 14px 14px; padding:11px 16px }
+.mine { justify-self:end }
+.mine strong { text-align:right }
+.mine p { background:#292929; color:white; border-radius:14px 0 14px 14px }
+#controls { border-top:1px solid #ddd }
+h2 { font-size:19px; line-height:1.3; margin:0 0 12px }
+button { font:inherit; color:inherit; cursor:pointer }
+.choice { width:100%; display:flex; align-items:center; gap:13px; text-align:left; padding:13px 15px; margin:3px 0; background:white; border:1px solid #999; border-radius:4px }
+.choice span { flex:none; border:1px solid #aaa; border-radius:50%; width:26px; height:26px; display:grid; place-items:center; font-size:13px }
+.choice:hover { background:#f1f1f1; border-color:#222 }
+button:focus-visible,h2:focus-visible { outline:3px double #333; outline-offset:3px }
+aside { border-top:3px solid #222; padding-top:16px }
+aside p { margin:5px 0 22px }
+aside h2 { font-size:14px; margin:0 }
+#restart { background:transparent; border:0; border-bottom:1px solid; padding:3px 0 }
+.primary { background:#191919; color:white; padding:10px 18px; border:0; border-radius:4px }
+#note { margin:0 0 14px }
+@media(max-width:720px) { header,main { padding:0 16px } header { height:60px } h1 { margin:28px 0 22px } .layout { display:flex; flex-direction:column; gap:18px } aside { order:-1; width:100% } aside p { margin:2px 0 9px } .chat { width:100% } #messages,#controls { padding:16px } }
+
+/* Bootstrap v5.3.8 Progress, adapted for the monochrome palette.
+   https://getbootstrap.com/docs/5.3/components/progress/#how-it-works
+   https://github.com/twbs/bootstrap/blob/v5.3.8/scss/_progress.scss
+   The MIT License (MIT)
+   Copyright (c) 2011-2025 The Bootstrap Authors
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+   THE SOFTWARE.
+*/
+.progress { display:flex; height:5px; overflow:hidden; background-color:#dadada; border-radius:10px }
+.progress-bar { display:flex; flex-direction:column; justify-content:center; overflow:hidden;
+  color:white; text-align:center; white-space:nowrap; background-color:#222; transition:width .6s ease }
+@media(prefers-reduced-motion:reduce) { .progress-bar { transition:none } }
+body { background:#f2f1ef; color:#202020 }
+.layout { grid-template-columns:minmax(0,1fr) minmax(330px,430px); gap:clamp(28px,7vw,100px); padding-top:42px }
+h1 { margin:8px 0 32px; max-width:9em }
+aside { border:0; padding:0 }
+aside h2 { border-top:1px solid #bbb; padding-top:13px }
+aside p { max-width:38ch }
+#restart { margin-top:4px }
+.chat { border:6px solid #252525; border-radius:32px; overflow:hidden; box-shadow:0 16px 40px #0002; min-width:0 }
+.bar { background:#fff; color:#171717; padding:18px 20px 13px; justify-content:flex-start; gap:10px }
+.bar::before { content:"Л"; display:grid; place-items:center; width:36px; height:36px; background:#282828; color:white; border-radius:50%; font:italic 23px Georgia,serif }
+.bar span { margin-left:auto; font:13px Arial,sans-serif }
+.progress { margin:0 20px 5px }
+#messages { max-height:clamp(165px,34vh,320px); overflow-y:auto; align-content:start }
+.message p { border-radius:18px 18px 18px 4px }
+.mine p { border-radius:18px 18px 4px 18px }
+.choice { border-radius:14px; border-color:#ccc }
+#controls { background:#fafafa }
+.chat::after { content:""; display:block; width:84px; height:4px; border-radius:8px; background:#252525; margin:10px auto }
+@media(max-width:720px) { .layout { display:grid; grid-template-columns:minmax(0,1fr); padding-top:18px } h1 { max-width:none; margin:0 0 14px } .chat { max-width:450px; margin:auto } aside p { max-width:none } }
+</style>
+<header><b class="brand">Кадр</b><span>Тренажёр поддержки</span></header>
+<main>
+
+<div class="layout">
+<aside><h1>Доступ к первому уроку</h1><h2>Ваша роль</h2><p>Сотрудник поддержки онлайн-школы «Кадр».</p>
+<h2>Правило школы</h2><p>Сверьте почту в профиле с адресом, куда пришло письмо о покупке. Помогите войти с почтой покупки и дождитесь подтверждения, что первый урок открылся.</p>
+<button id="restart" type="button">Начать заново</button></aside>
+<section class="chat" aria-label="Диалог с Леной">
+<div class="bar"><strong>Чат с Леной</strong><span id="progress"></span></div>
+<div class="progress" role="progressbar" aria-label="Текущий шаг" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Шаг 1 из 2">
+  <div class="progress-bar" style="width: 50%"></div>
+</div>
+<div id="messages" role="log" aria-label="Сообщения"></div>
+<div id="controls"><h2 id="prompt" tabindex="-1"></h2><p id="note" hidden></p><div id="actions"></div></div>
+</section>
+
+</div></main>
+<script>
+const opening = 'Я оплатила курс, а у меня всё ещё кнопка „Купить“. Как начать учиться?';
+const turns = [
+  { question:'Что ответите Лене?', answers:[
+    { line:'Попробуйте обновить страницу.', reply:'Спасибо, попробую', error:'Лена согласилась попробовать. Открылся ли урок, пока неизвестно. При обновлении страницы Лена останется в том же аккаунте. Спросите, на какую почту пришло письмо о покупке и какая указана в профиле.' },
+    { line:'На какую почту пришло письмо о покупке? Какая почта у вас в профиле?', reply:'Письмо пришло на личную, а в профиле у меня рабочая' }
+  ]},
+  { question:'Как помочь Лене открыть урок?', answers:[
+    { line:'Выйдите из рабочего аккаунта и войдите с личной почтой. Получилось открыть первый урок?', reply:'Да, первый урок открылся. Спасибо!' },
+    { line:'Передам ваш вопрос в отдел оплаты.', reply:'Хорошо, подожду. А как мне попасть на урок?', error:'Лена ждёт ответа, хотя вы уже знаете, на какую почту куплен курс. Предложите ей войти с личной почтой и спросите, открылся ли первый урок.' }
+  ]}
+];
+const byId = id => document.getElementById(id);
+const messages = byId('messages');
+const actions = byId('actions');
+let turn;
+function message(author, text) {
+  const row = document.createElement('div');
+  row.className = author === 'Вы' ? 'message mine' : 'message';
+  const name = document.createElement('strong');
+  const body = document.createElement('p');
+  name.textContent = author;
+  body.textContent = text;
+  row.append(name, body);
+  messages.append(row);
+  messages.scrollTop = messages.scrollHeight;
+}
+function panel(title, detail = '') {
+  byId('prompt').textContent = title;
+  byId('note').textContent = detail;
+  byId('note').hidden = !detail;
+  actions.replaceChildren();
+}
+function choices() {
+  const step = turn + 1;
+  const label = 'Шаг ' + step + ' из ' + turns.length;
+  const track = document.querySelector('.progress');
+  byId('progress').textContent = label;
+  track.setAttribute('aria-valuenow', step);
+  track.setAttribute('aria-valuetext', label);
+  track.firstElementChild.style.width = (100 * step / turns.length) + '%';
+  panel(turns[turn].question);
+  turns[turn].answers.forEach((answer, index) => {
+    const button = document.createElement('button');
+    button.className = 'choice';
+    const letter = document.createElement('span');
+    letter.textContent = ['А','Б'][index];
+    button.append(letter, answer.line);
+    button.onclick = () => respond(answer);
+    actions.append(button);
+  });
+}
+function respond(answer) {
+  const previousLength = messages.children.length;
+  message('Вы', answer.line);
+  message('Лена', answer.reply);
+  if (answer.error) {
+    panel('Что произошло', answer.error);
+    const retry = document.createElement('button');
+    retry.className = 'primary';
+    retry.textContent = 'Ответить иначе';
+    retry.onclick = () => {
+      while (messages.children.length > previousLength) messages.lastElementChild.remove();
+      choices();
+      byId('prompt').focus();
+    };
+    actions.append(retry);
+  } else if (turn === 0) {
+    turn = 1;
+    choices();
+  } else {
+    byId('progress').textContent = 'Зачёт';
+    panel('Первый урок открыт', 'Вы сверили адреса и помогли Лене войти с личной почтой. Лена подтвердила, что урок открылся. Диалог завершён.');
+  }
+  byId('prompt').focus();
+}
+function start() {
+  turn = 0;
+  messages.replaceChildren();
+  message('Лена', opening);
+  choices();
+}
+byId('restart').onclick = () => { start(); byId('prompt').focus(); };
+start();
+</script>
+</html>
